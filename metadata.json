@@ -1,0 +1,6 @@
+{
+  "name": "AgentMesh",
+  "description": "An interconnected, resilient decentralized multi-agent framework (Nexus) where autonomous AI agents discover, communicate, delegate, and solve tasks together.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-mesh: #10b981;
+  --color-brand-hub: #7c3aed;
+  
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+body {
+  background-color: #0c0f13;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Dot grid background class */
+.dot-grid {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Real-time Dynamic Heartbeat Mesh Keyframes */
+@keyframes pulse-ring-grow {
+  0% {
+    r: 10px;
+    opacity: 0.85;
+    stroke-width: 2.5px;
+  }
+  100% {
+    r: 45px;
+    opacity: 0;
+    stroke-width: 0.5px;
+  }
+}
+
+@keyframes pulse-ring-late {
+  0% {
+    r: 8px;
+    opacity: 0.6;
+    stroke-width: 2px;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    r: 36px;
+    opacity: 0;
+    stroke-width: 0.5px;
+  }
+}
+
+@keyframes pulse-ring-lost {
+  0% {
+    r: 6px;
+    opacity: 0.4;
+    stroke-width: 1.5px;
+  }
+  100% {
+    r: 28px;
+    opacity: 0;
+    stroke-width: 0.25px;
+  }
+}
+
+.animate-pulse-ring-grow {
+  animation: pulse-ring-grow 1.8s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
+}
+
+.animate-pulse-ring-grow-fast {
+  animation: pulse-ring-grow 0.9s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
+}
+
+.animate-pulse-ring-late {
+  animation: pulse-ring-late 3.0s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
+}
+
+.animate-pulse-ring-lost {
+  animation: pulse-ring-lost 4.5s ease-in-out infinite;
+}
+
+/* Dynamic Breathing Node Keyframes targeting scale factor based on heartbeat */
+@keyframes breathe-fast {
+  0%, 100% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(1.10);
+  }
+}
+
+@keyframes breathe-idle {
+  0%, 100% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes breathe-late {
+  0%, 100% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes breathe-lost {
+  0%, 100% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(0.97);
+  }
+}
+
+.breathe-node-fast {
+  animation: breathe-fast 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.breathe-node-idle {
+  animation: breathe-idle 1.8s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.breathe-node-late {
+  animation: breathe-late 3.0s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.breathe-node-lost {
+  animation: breathe-lost 4.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.breathe-node-static {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
